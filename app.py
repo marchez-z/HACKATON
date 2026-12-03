@@ -48,18 +48,25 @@ def confronto(prima: Image.Image, dopo: Image.Image, etichetta1: str, etichetta2
         img.convert("RGB").save(buf, format="JPEG", quality=85)
         return base64.b64encode(buf.getvalue()).decode()
     w, h = prima.size
-    altezza = min(480, round(680 * h / w))
-    stile_img = "position:absolute;inset:0;width:100%;height:100%;object-fit:contain"
-    stile_et = ("position:absolute;top:8px;padding:2px 8px;border-radius:4px;background:#000a;"
-                "color:#fff;font:600 13px system-ui,sans-serif")
+    # L'iframe ha un'altezza fissa: la si calcola sulla larghezza tipica del dispositivo,
+    # così l'immagine riempie il riquadro senza bande vuote sopra e sotto.
+    agente = (st.context.headers.get("User-Agent") or "").lower()
+    larghezza = 345 if ("mobi" in agente or "android" in agente) else 690
+    altezza = round(larghezza * h / w)
+    stile_img = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover"
+    stile_et = ("position:absolute;top:10px;padding:3px 9px;border-radius:999px;background:#000b;"
+                "color:#fff;font:600 13px system-ui,sans-serif;pointer-events:none")
     components.html(f"""
-<div id="box" style="position:relative;height:{altezza}px;overflow:hidden;touch-action:none;user-select:none">
-  <img src="data:image/jpeg;base64,{b64(dopo)}" style="{stile_img}">
-  <img id="oggi" src="data:image/jpeg;base64,{b64(prima)}" style="{stile_img};clip-path:inset(0 50% 0 0)">
-  <div id="linea" style="position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1px;background:#fff;box-shadow:0 0 6px #000a"></div>
-  <span style="{stile_et};left:8px">{etichetta1}</span>
-  <span style="{stile_et};right:8px">{etichetta2}</span>
-  <input id="cursore" type="range" min="0" max="100" value="50" aria-label="Confronta oggi e {etichetta2}"
+<style>html,body{{margin:0;background:transparent}}</style>
+<div id="box" style="position:relative;height:{altezza}px;overflow:hidden;border-radius:12px;touch-action:pan-y;user-select:none">
+  <img src="data:image/jpeg;base64,{b64(dopo)}" style="{stile_img}" alt="{etichetta2}">
+  <img id="oggi" src="data:image/jpeg;base64,{b64(prima)}" style="{stile_img};clip-path:inset(0 50% 0 0)" alt="{etichetta1}">
+  <div id="linea" style="position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 8px #0009;pointer-events:none">
+    <div style="position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:#fff;box-shadow:0 2px 10px #0007;display:flex;align-items:center;justify-content:center;font:700 16px system-ui;color:#333">⇔</div>
+  </div>
+  <span style="{stile_et};left:10px">{etichetta1}</span>
+  <span style="{stile_et};right:10px">{etichetta2}</span>
+  <input id="cursore" type="range" min="0" max="100" value="50" aria-label="Confronta {etichetta1} e {etichetta2}"
     style="position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize">
 </div>
 <script>
@@ -68,7 +75,14 @@ def confronto(prima: Image.Image, dopo: Image.Image, etichetta1: str, etichetta2
     document.getElementById("oggi").style.clipPath = `inset(0 ${{100 - c.value}}% 0 0)`;
     document.getElementById("linea").style.left = c.value + "%";
   }});
-</script>""", height=altezza + 4)
+  // Sul telefono il risultato finisce sotto lo schermo: ci si porta lì quando compare
+  try {{
+    const f = window.frameElement;
+    if (f && f.getBoundingClientRect().top > window.parent.innerHeight * 0.6)
+      f.scrollIntoView({{behavior: "smooth", block: "center"}});
+  }} catch (e) {{}}
+</script>""", height=altezza + 2)
+    st.caption("↔️ Trascina il cursore per confrontare oggi e il passato.")
 
 
 def coppia_in_cache(monumento_id: str, epoca: str) -> tuple[Path, Path] | None:
@@ -140,20 +154,26 @@ st.title("🏛️ Chrono-Lens")
 st.caption("Scegli un'epoca, fotografa un monumento di Roma e scopri com'era.")
 
 # 1. Prima l'epoca (idea 4: pulsanti grandi con icona), così l'analisi parte solo dopo la scelta
+def _tieni_epoca() -> None:
+    """Toccare l'epoca già scelta la deselezionerebbe e svuoterebbe la pagina: la si tiene."""
+    if st.session_state["epoca"] is None:
+        st.session_state["epoca"] = st.session_state.get("ultima_epoca", next(iter(EPOCHE)))
+    st.session_state["ultima_epoca"] = st.session_state["epoca"]
+
+
 epoca_id = st.segmented_control(
-    "Epoca", list(EPOCHE), default=next(iter(EPOCHE)),
+    "Epoca", list(EPOCHE), default=next(iter(EPOCHE)), key="epoca", on_change=_tieni_epoca,
     # Senza emoji i tre pulsanti stanno su una riga a 375 px; l'icona resta nel titolo del risultato
     format_func=lambda e: EPOCHE[e]["nome"], width="stretch",
-)
-if epoca_id is None:
-    st.info("Scegli un'epoca per iniziare.")
-    st.stop()
+) or st.session_state.get("ultima_epoca", next(iter(EPOCHE)))
 
 # 2. Poi la foto. file_uploader sul telefono apre la fotocamera nativa (posteriore,
 #    piena risoluzione, anche senza HTTPS); camera_input resta un'alternativa.
 foto = st.file_uploader("📷 Scatta o carica una foto", type=["jpg", "jpeg", "png"])
-if st.toggle("Usa la fotocamera del browser"):
-    foto = st.camera_input("Scatta una foto") or foto
+with st.expander("Altre opzioni: fotocamera del browser"):
+    st.caption("Serve una connessione HTTPS. Sul telefono il pulsante qui sopra apre già la fotocamera.")
+    if st.toggle("Usa la fotocamera del browser"):
+        foto = st.camera_input("Scatta una foto") or foto
 
 # Idea 1: senza foto si può provare un esempio già pronto (immediato, funziona anche offline)
 esempio = None
