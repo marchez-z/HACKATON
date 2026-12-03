@@ -141,7 +141,8 @@ def main(argv: list[str] | None = None) -> int:
             dopo = images.genera(foto_jpeg, prompt)
         except Exception as errore:
             if re.search(r"zerogpu|quota", str(errore), re.IGNORECASE):
-                print("\n🛑 Quota GPU finita: riprova più tardi o usa il notebook Colab (IMAGES_SPACE=...)")
+                print(f"\n🛑 {str(errore).splitlines()[0]}\n"
+                      "   Le coppie già salvate restano. Riprova domani o usa il notebook Colab (IMAGES_SPACE=...)")
                 quota_finita = True
                 break
             print(f"   ❌ errore: {type(errore).__name__}: {errore}")

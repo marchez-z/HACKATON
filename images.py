@@ -136,6 +136,10 @@ def genera(foto_jpeg: bytes, prompt: str) -> Image.Image:
             _client.clear()
     if quota_finita:
         _quota_finita_fino = time.monotonic() + PAUSA_QUOTA
-        if not TOKENS:
-            errori.insert(0, "Quota GPU gratuita finita: metti HF_TOKEN (hf_...) nel file .env.")
-    raise RuntimeError("Nessuno Space disponibile.\n" + "\n".join(errori))
+        if TOKENS:
+            motivo = (f"Quota GPU gratuita (ZeroGPU) finita su tutti i token ({len(TOKENS)}): "
+                      "è giornaliera, riprova domani o aggiungi token in HF_TOKENS.")
+        else:
+            motivo = "Quota GPU gratuita (ZeroGPU) finita: metti HF_TOKEN (hf_...) nel file .env."
+        raise RuntimeError(motivo + "\n" + "\n".join(errori))
+    raise RuntimeError("Nessuno Space disponibile (giù, coda piena o timeout).\n" + "\n".join(errori))
