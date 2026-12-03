@@ -40,8 +40,9 @@ NOMI = {m["id"]: m["nome"] for m in SCHEDE["monumenti"]}
 
 # Legge ANTHROPIC_AUTH_TOKEN e ANTHROPIC_BASE_URL (proxy dell'hackathon) dall'ambiente / .env.
 # max_retries: l'SDK riprova da solo su 429 (rate limit), 5xx/529 e problemi di rete, con attesa crescente.
-# timeout 30 s: una risposta normale arriva in ~5 s; se il proxy resta appeso, meglio riprovare presto.
-client = anthropic.Anthropic(max_retries=3, timeout=30)
+# timeout 20 s: una risposta normale arriva in ~5 s; nei test il proxy a volte resta appeso
+# (60 s di attesa per nulla): meglio interrompere e riprovare subito.
+client = anthropic.Anthropic(max_retries=3, timeout=20)
 
 
 class Analisi(BaseModel):
