@@ -12,7 +12,8 @@ Uso:
     python genera_cache.py --foto foto/ --scegli 2               # usa <id>_2.jpg invece della prima
 
 Se la quota GPU gratuita di Hugging Face finisce lo script si ferma tenendo le coppie già salvate.
-In quel caso: aspettare, mettere HF_TOKEN nel .env, oppure avviare colab/chrono_lens_colab.ipynb
+In quel caso: aspettare domani (quota giornaliera), mettere più token nel .env (HF_TOKENS=hf_a,hf_b),
+oppure avviare colab/chrono_lens_colab.ipynb
 e mettere nel .env IMAGES_SPACE=https://xxxx.gradio.live (il link stampato dal notebook).
 Alla fine: git add cache/ && git commit && git push. I prompt usati finiscono in cache/prompt_usati.json.
 """

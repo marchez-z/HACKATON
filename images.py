@@ -17,8 +17,15 @@ load_dotenv()
 
 LATO_MASSIMO = 1024  # px: foto più piccole = invio più veloce
 TIMEOUT = float(os.getenv("IMAGES_TIMEOUT", "120"))  # secondi per ogni Space, coda compresa
-# Di fatto necessario: senza token la quota GPU gratuita finisce dopo 1 immagine
-HF_TOKEN = os.getenv("HF_TOKEN") or None
+# Di fatto necessario: senza token la quota GPU gratuita finisce dopo 1 immagine.
+# La quota è giornaliera e per account (~7 immagini): con più token separati da virgole
+# (HF_TOKENS=hf_a,hf_b) quando uno finisce la quota si passa da solo al successivo.
+TOKENS = [t.strip() for t in (os.getenv("HF_TOKENS") or os.getenv("HF_TOKEN") or "").split(",") if t.strip()]
+_indice_token = 0
+
+
+def _token() -> str | None:
+    return TOKENS[_indice_token] if TOKENS else None
 
 # FLUX ignora quasi sempre i "no ...": lo stile descrive in positivo ciò che deve esserci,
 # per evitare anacronismi (auto, persone moderne). Resta generico apposta: pavimentazione,
@@ -54,7 +61,7 @@ def ridimensiona(foto: bytes, lato_massimo: int = LATO_MASSIMO) -> bytes:
 def _client_per(space: str) -> Client:
     """La connessione a uno Space richiede qualche secondo: la si crea una volta sola."""
     if space not in _client:
-        _client[space] = Client(space, token=HF_TOKEN, verbose=False)
+        _client[space] = Client(space, token=_token(), verbose=False)
     return _client[space]
 
 
@@ -103,26 +110,32 @@ def genera(foto_jpeg: bytes, prompt: str) -> Image.Image:
     Prova gli Space in ordine; se falliscono tutti solleva RuntimeError
     e app.py mostra solo la spiegazione (o la coppia in cache).
     """
-    global _quota_finita_fino
+    global _quota_finita_fino, _indice_token
     if time.monotonic() < _quota_finita_fino:
         attesa = int(_quota_finita_fino - time.monotonic())
         raise RuntimeError(f"Quota GPU finita (ZeroGPU): nuovo tentativo tra {attesa} s.")
     foto = Image.open(io.BytesIO(foto_jpeg))
     larghezza, altezza = _dimensioni(foto)
-    errori = []
     with tempfile.TemporaryDirectory() as cartella:  # funziona anche su Windows
         percorso_foto = os.path.join(cartella, "foto.jpg")
         with open(percorso_foto, "wb") as f:
             f.write(foto_jpeg)
-        for nome, funzione in [(SPACE_PRINCIPALE, _flux_depth), (SPACE_RISERVA, _refcontrol_depth)]:
-            try:
-                percorso = funzione(percorso_foto, prompt, larghezza, altezza)
-                return Image.open(percorso).convert("RGB")
-            except Exception as errore:  # Space giù, coda piena, quota finita, timeout...
-                _client.pop(nome, None)
-                errori.append(f"{nome}: {type(errore).__name__}: {errore}")
-    if all("ZeroGPU" in e for e in errori):
+        while True:
+            errori = []
+            for nome, funzione in [(SPACE_PRINCIPALE, _flux_depth), (SPACE_RISERVA, _refcontrol_depth)]:
+                try:
+                    percorso = funzione(percorso_foto, prompt, larghezza, altezza)
+                    return Image.open(percorso).convert("RGB")
+                except Exception as errore:  # Space giù, coda piena, quota finita, timeout...
+                    _client.pop(nome, None)
+                    errori.append(f"{nome}: {type(errore).__name__}: {errore}")
+            quota_finita = all("ZeroGPU" in e for e in errori)
+            if not (quota_finita and _indice_token + 1 < len(TOKENS)):
+                break
+            _indice_token += 1  # quota di questo account finita: si prova col token successivo
+            _client.clear()
+    if quota_finita:
         _quota_finita_fino = time.monotonic() + PAUSA_QUOTA
-    if any("ZeroGPU" in e for e in errori) and not HF_TOKEN:
-        errori.insert(0, "Quota GPU gratuita finita: metti HF_TOKEN (hf_...) nel file .env.")
+        if not TOKENS:
+            errori.insert(0, "Quota GPU gratuita finita: metti HF_TOKEN (hf_...) nel file .env.")
     raise RuntimeError("Nessuno Space disponibile.\n" + "\n".join(errori))
