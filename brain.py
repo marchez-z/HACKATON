@@ -1,8 +1,8 @@
 """A – Cervello: analizza(foto, epoca) -> dict secondo il contratto JSON (vedi README).
 
 Test su una cartella di foto (punti 3 e 5):
-    python brain.py C:\\Users\\vladt\\foto_test            (epoca predefinita: medioevo)
-    python brain.py C:\\Users\\vladt\\foto_test ottocento
+    python brain.py foto_test            (epoca predefinita: medioevo)
+    python brain.py foto_test ottocento
 Nome file = risultato atteso: pantheon_1.jpg -> "pantheon", altro_palazzo.jpg -> "sconosciuto".
 """
 
@@ -18,9 +18,11 @@ from typing import Literal
 import anthropic
 from dotenv import load_dotenv
 from PIL import Image
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
 
-load_dotenv()
+# override=True: vince il .env del progetto. Serve perché alcuni ambienti (es. Claude Code)
+# definiscono già CLAUDE_EFFORT e altrimenti cambierebbero in silenzio la configurazione.
+load_dotenv(override=True)
 
 # Il proxy dell'hackathon rifiuta richieste oltre ~64 KB (errore 413): la foto in base64
 # deve stare sotto questo budget, insieme a istruzioni e schede. 512 px bastano per riconoscere.
@@ -36,7 +38,10 @@ ID_MONUMENTI = tuple(m["id"] for m in SCHEDE["monumenti"]) + ("sconosciuto",)
 ID_EPOCHE = tuple(e["id"] for e in SCHEDE["epoche"])
 NOMI = {m["id"]: m["nome"] for m in SCHEDE["monumenti"]}
 
-client = anthropic.Anthropic()  # legge ANTHROPIC_API_KEY dall'ambiente / .env
+# Legge ANTHROPIC_AUTH_TOKEN e ANTHROPIC_BASE_URL (proxy dell'hackathon) dall'ambiente / .env.
+# max_retries: l'SDK riprova da solo su 429 (rate limit), 5xx/529 e problemi di rete, con attesa crescente.
+# timeout 30 s: una risposta normale arriva in ~5 s; se il proxy resta appeso, meglio riprovare presto.
+client = anthropic.Anthropic(max_retries=3, timeout=30)
 
 
 class Analisi(BaseModel):
@@ -67,27 +72,23 @@ Schede storiche:
 """ + json.dumps(SCHEDE, ensure_ascii=False, indent=1)
 
 
-def comprimi_per_claude(foto_jpeg: bytes) -> str:
+def comprimi_per_claude(foto_jpeg: bytes, max_b64: int = MAX_FOTO_B64) -> str:
     """Riduce la foto finché il base64 sta nel budget del proxy. Ritorna il base64."""
     img = Image.open(io.BytesIO(foto_jpeg)).convert("RGB")
-    for lato in (768, 640, 512, 448, 384):
+    for lato in (768, 640, 512, 448, 384, 320, 256):
         for qualita in (80, 70, 60):
             copia = img.copy()
             copia.thumbnail((lato, lato))
             buf = io.BytesIO()
             copia.save(buf, format="JPEG", quality=qualita)
             dati = base64.standard_b64encode(buf.getvalue()).decode("utf-8")
-            if len(dati) <= MAX_FOTO_B64:
+            if len(dati) <= max_b64:
                 return dati
     return dati  # la più piccola possibile
 
 
-def analizza(foto_jpeg: bytes, epoca: str) -> dict:
-    """foto_jpeg: foto già ridimensionata (images.ridimensiona). epoca: un id di schede.json.
-
-    Solleva anthropic.APIError se rete/API falliscono, RuntimeError se Claude non risponde.
-    """
-    response = client.messages.parse(
+def _chiama_claude(foto_b64: str, epoca: str):
+    return client.messages.parse(
         model=MODELLO,
         max_tokens=4000,
         system=ISTRUZIONI,
@@ -97,17 +98,36 @@ def analizza(foto_jpeg: bytes, epoca: str) -> dict:
             "content": [
                 {
                     "type": "image",
-                    "source": {
-                        "type": "base64",
-                        "media_type": "image/jpeg",
-                        "data": comprimi_per_claude(foto_jpeg),
-                    },
+                    "source": {"type": "base64", "media_type": "image/jpeg", "data": foto_b64},
                 },
                 {"type": "text", "text": f"Epoca scelta: {epoca}"},
             ],
         }],
         output_format=Analisi,
     )
+
+
+def analizza(foto_jpeg: bytes, epoca: str) -> dict:
+    """foto_jpeg: foto già ridimensionata (images.ridimensiona). epoca: un id di schede.json.
+
+    Solleva anthropic.APIError se rete/API falliscono (dopo i tentativi automatici dell'SDK),
+    RuntimeError se Claude non dà una risposta valida. Per un testo leggibile: messaggio_errore().
+    """
+    if epoca not in ID_EPOCHE:
+        raise ValueError(f"Epoca sconosciuta: {epoca!r} (valide: {', '.join(ID_EPOCHE)})")
+    budget = MAX_FOTO_B64
+    while True:
+        try:
+            response = _chiama_claude(comprimi_per_claude(foto_jpeg, budget), epoca)
+            break
+        except anthropic.APIStatusError as errore:
+            # 413: richiesta troppo grande per il proxy -> riprova con una foto più leggera
+            if errore.status_code == 413 and budget > 12 * 1024:
+                budget //= 2
+                continue
+            raise
+        except ValidationError as errore:
+            raise RuntimeError(f"Risposta di Claude non conforme al contratto JSON: {errore}") from errore
     if response.stop_reason == "refusal" or response.parsed_output is None:
         raise RuntimeError(f"Nessuna risposta valida da Claude (stop_reason={response.stop_reason})")
     risultato = response.parsed_output.model_dump()
@@ -115,6 +135,27 @@ def analizza(foto_jpeg: bytes, epoca: str) -> dict:
     risultato["luogo"] = NOMI.get(risultato["monumento_id"], "Luogo non riconosciuto")
     risultato["riconosciuto"] = risultato["riconosciuto"] and risultato["monumento_id"] != "sconosciuto"
     return risultato
+
+
+def messaggio_errore(errore: Exception) -> str:
+    """Messaggio in italiano, comprensibile per l'utente, per un errore di analizza()."""
+    if isinstance(errore, anthropic.APITimeoutError):
+        return "Il servizio di analisi ci sta mettendo troppo. Riprova tra poco."
+    if isinstance(errore, anthropic.APIConnectionError):
+        return "Connessione assente. Controlla la rete e riprova."
+    if isinstance(errore, anthropic.RateLimitError):
+        return "Troppe richieste in poco tempo. Riprova tra qualche secondo."
+    if isinstance(errore, anthropic.APIStatusError):
+        if errore.status_code == 413:
+            return "La foto è troppo pesante da inviare. Prova con una foto più piccola."
+        if errore.status_code in (401, 403):
+            return "Chiave del servizio di analisi non valida o scaduta (controlla il file .env)."
+        if errore.status_code in (500, 502, 503, 504, 529):
+            return "Il servizio di analisi è sovraccarico. Riprova tra poco."
+        return f"Il servizio di analisi ha risposto con un errore ({errore.status_code}). Riprova tra poco."
+    if isinstance(errore, ValueError):
+        return str(errore)
+    return "Non sono riuscito ad analizzare la foto. Riprova con un'altra foto."
 
 
 def _test_cartella(cartella: Path, epoca: str):
@@ -135,6 +176,7 @@ def _test_cartella(cartella: Path, epoca: str):
             risposta = r["monumento_id"]
         except Exception as errore:  # un errore su una foto non deve fermare il test
             risposta, r = f"ERRORE {type(errore).__name__}", None
+            print(f"    !! {messaggio_errore(errore)} ({errore})")
         dt = time.time() - t
         tempi.append(dt)
         ok = risposta == atteso
