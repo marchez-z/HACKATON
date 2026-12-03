@@ -7,6 +7,7 @@ foto guida la generazione, quindi l'inquadratura resta la stessa (stessa idea di
 import io
 import os
 import tempfile
+import time
 
 from dotenv import load_dotenv
 from gradio_client import Client, handle_file
@@ -32,6 +33,11 @@ PASSI = int(os.getenv("IMAGES_STEPS", "16"))
 # In ordine di preferenza. Se uno è giù o fuori quota si passa al successivo.
 SPACE_PRINCIPALE = os.getenv("IMAGES_SPACE", "black-forest-labs/FLUX.1-Depth-dev")
 SPACE_RISERVA = "linoyts/refcontrol-flux2-klein-depth"
+
+# Dopo un "quota finita" non si riprova per un po': altrimenti ogni foto fa aspettare
+# l'utente fino a un minuto solo per ricevere lo stesso errore.
+PAUSA_QUOTA = float(os.getenv("IMAGES_PAUSA_QUOTA", "600"))  # secondi
+_quota_finita_fino = 0.0
 
 _client: dict[str, Client] = {}
 
@@ -97,6 +103,10 @@ def genera(foto_jpeg: bytes, prompt: str) -> Image.Image:
     Prova gli Space in ordine; se falliscono tutti solleva RuntimeError
     e app.py mostra solo la spiegazione (o la coppia in cache).
     """
+    global _quota_finita_fino
+    if time.monotonic() < _quota_finita_fino:
+        attesa = int(_quota_finita_fino - time.monotonic())
+        raise RuntimeError(f"Quota GPU finita (ZeroGPU): nuovo tentativo tra {attesa} s.")
     foto = Image.open(io.BytesIO(foto_jpeg))
     larghezza, altezza = _dimensioni(foto)
     errori = []
@@ -111,6 +121,8 @@ def genera(foto_jpeg: bytes, prompt: str) -> Image.Image:
             except Exception as errore:  # Space giù, coda piena, quota finita, timeout...
                 _client.pop(nome, None)
                 errori.append(f"{nome}: {type(errore).__name__}: {errore}")
+    if all("ZeroGPU" in e for e in errori):
+        _quota_finita_fino = time.monotonic() + PAUSA_QUOTA
     if any("ZeroGPU" in e for e in errori) and not HF_TOKEN:
         errori.insert(0, "Quota GPU gratuita finita: metti HF_TOKEN (hf_...) nel file .env.")
     raise RuntimeError("Nessuno Space disponibile.\n" + "\n".join(errori))
