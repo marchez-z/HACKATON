@@ -1,0 +1,22 @@
+{
+  "pantheon_imperiale": {
+    "prompt": "The Pantheon in ancient Imperial Rome, circa 2nd century AD, seen from the same front angle across the square: the great columned portico with its triangular pediment and the rotunda with the dome covered in gilded bronze tiles gleaming in the sun. The square is lower than today's, with a flight of steps leading up to the portico. No modern fountain, no obelisk, no modern buildings; Roman citizens in togas and tunics walking on the marble pavement, warm daylight, photorealistic.",
+    "fonte": "claude",
+    "foto": "pantheon_1.jpg"
+  },
+  "pantheon_medioevo": {
+    "prompt": "The Pantheon in Rome in the 13th century, seen from the same front-left angle across the piazza: the Corinthian columned portico and the great dome now serving as the church of Santa Maria ad Martyres, the gilded bronze roof tiles gone and the dome bare and weathered, small medieval houses and market stalls crowded against the portico and the rotunda walls, uneven dirt and cobbled ground with no fountain or obelisk, townspeople in medieval clothing, hazy morning light, photorealistic",
+    "fonte": "claude",
+    "foto": "pantheon_1.jpg"
+  },
+  "pantheon_ottocento": {
+    "prompt": "The Pantheon in Rome around 1850, seen from the same angle across Piazza della Rotonda, with the fountain and obelisk in the foreground, the portico with granite columns and the great dome, two baroque bell towers rising above the pediment of the portico like donkey ears, cobbled piazza with 19th century Romans in period clothes, horse-drawn carts, market stalls, weathered buildings, warm soft light, historical painting style",
+    "fonte": "claude",
+    "foto": "pantheon_1.jpg"
+  },
+  "piazza_navona_imperiale": {
+    "prompt": "The Stadium of Domitian in ancient Rome, 2nd century AD, seen from the same angle as the modern photo: a long open elongated arena with a dirt running track in the center, tiers of stone seating (gradinate) rising along the sides with arched travertine arcades, spectators in togas, athletes preparing for footrace competitions, no baroque church, no obelisk, no fountains, warm Mediterranean light, cloudy sky, realistic historical reconstruction",
+    "fonte": "claude",
+    "foto": "piazza_navona_1.jpg"
+  }
+}
