@@ -9,7 +9,6 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-import anthropic
 import streamlit as st
 from PIL import Image
 from streamlit_image_comparison import image_comparison
@@ -59,16 +58,6 @@ def analisi_salvata(monumento_id: str, epoca: str) -> dict | None:
     """Testo salvato insieme alla coppia: così gli esempi funzionano anche senza rete."""
     percorso = CACHE / f"{monumento_id}_{epoca}.json"
     return json.loads(percorso.read_text(encoding="utf-8")) if percorso.exists() else None
-
-
-def messaggio_errore(errore: Exception) -> str:
-    if isinstance(errore, anthropic.APIConnectionError):
-        return "Connessione assente. Controlla la rete e riprova."
-    if isinstance(errore, anthropic.RateLimitError):
-        return "Troppe richieste in poco tempo. Riprova tra qualche secondo."
-    if isinstance(errore, anthropic.APIStatusError):
-        return "Il servizio di analisi non risponde al momento. Riprova tra poco."
-    return "Non sono riuscito ad analizzare la foto. Riprova con un'altra foto."
 
 
 def genera_con_attesa(foto_jpeg: bytes, prompt: str, monumento_id: str, epoca: str) -> Image.Image:
@@ -158,7 +147,8 @@ if analisi is None:
         try:
             analisi = analizza(foto_jpeg, epoca_id)
         except Exception as errore:
-            st.error(messaggio_errore(errore))
+            print(f"Analisi fallita: {errore!r}")  # dettagli solo nel terminale
+            st.error(brain.messaggio_errore(errore))
             st.stop()
 
 if not analisi["riconosciuto"] or analisi["monumento_id"] not in SCHEDE:
