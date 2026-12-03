@@ -1,0 +1,15 @@
+{
+  "monumento_id": "castel_santangelo",
+  "luogo": "Castel Sant'Angelo",
+  "riconosciuto": true,
+  "epoca": "medioevo",
+  "prompt_immagine": "Medieval papal fortress on the Tiber, 13th century: massive round brick and stone drum with crenellated battlements and square towers, weathered ochre-brown walls, wooden shutters, banners on the ramparts, a fortified walkway along the wall, dirt riverbank with reeds, people in wool tunics and hooded cloaks, mule carts, soft cloudy daylight.",
+  "cambiamenti": [
+    "Il mausoleo di Adriano è diventato una fortezza dei papi, con mura merlate e torri.",
+    "Il rivestimento di marmo bianco è scomparso.",
+    "La statua dell'angelo in bronzo in cima non c'è ancora: nella foto è quella settecentesca di Verschaffelt (1753).",
+    "È collegato al Vaticano dal Passetto di Borgo, sistemato da papa Niccolò III nel 1277.",
+    "Il nome deriva dalla leggenda dell'arcangelo Michele apparso nel 590."
+  ],
+  "spiegazione": "Nel Medioevo il grande mausoleo costruito da Adriano è usato come fortezza dei papi. Il rivestimento di marmo è ormai perduto e compaiono mura merlate e torri. Il Passetto di Borgo, sistemato da Niccolò III nel 1277, lo collega al Vaticano. Il nome attuale nasce dalla leggenda dell'arcangelo Michele apparso nel 590."
+}

@@ -1,0 +1,15 @@
+{
+  "monumento_id": "foro_romano",
+  "luogo": "Foro Romano",
+  "riconosciuto": true,
+  "epoca": "medioevo",
+  "prompt_immagine": "Campo Vaccino in the 13th century, ruined Roman temples half buried in brown earth and rubble, cows and sheep grazing on grassy ground, weathered grey marble columns, medieval brick towers and small churches among ancient walls, villagers in rough wool tunics, hazy golden light, distant Colosseum as a fortress",
+  "cambiamenti": [
+    "Il Foro è detto 'Campo Vaccino' perché usato come pascolo.",
+    "Le rovine sono semisepolte da metri di terra e detriti.",
+    "I marmi vengono smontati per il reimpiego o bruciati per fare calce.",
+    "Tra gli edifici antichi sorgono chiese e torri.",
+    "Scompaiono la pavimentazione in lastre di marmo e le statue onorarie visibili in epoca imperiale."
+  ],
+  "spiegazione": "Nel Medioevo il centro della vita pubblica romana è ormai un'area di pascolo chiamata Campo Vaccino. Gli edifici antichi sono in parte sepolti da terra e detriti, i loro marmi vengono riutilizzati o trasformati in calce, e tra le rovine si ricavano chiese e torri. Sullo sfondo si può immaginare il Colosseo, che in questo periodo è una fortezza della famiglia Frangipane."
+}

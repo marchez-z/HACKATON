@@ -1,16 +1,11 @@
 {
   "pantheon_imperiale": {
-    "prompt": "Roman Pantheon in the 2nd century AD, gilded bronze roof tiles shining on the dome, white marble pediment, frieze reading \"M·AGRIPPA·L·F·COS·TERTIVM·FECIT\", granite columns, lower paved square with steps rising to the portico, citizens in white togas and tunics, warm golden sunlight",
+    "prompt": "Roman Pantheon under Hadrian, 2nd century AD, gleaming gilded bronze roof tiles on the dome, white marble pediment with bronze reliefs, frieze inscription \"M·AGRIPPA·L·F·COS·TERTIVM·FECIT\", granite columns, lower travertine paved square with steps up to the portico, people in white togas and tunics, warm golden sunlight",
     "fonte": "claude",
     "foto": "pantheon_1.jpg"
   },
   "pantheon_medioevo": {
     "prompt": "Medieval Rome, 13th century, the Pantheon as the church of Santa Maria ad Martyres, weathered pale stone portico with granite columns, bare grey dome, small timber market stalls and low brick houses against the walls, dusty earth ground, townspeople in rough wool tunics and hooded cloaks, a cart with an ox, soft hazy morning light. Frieze inscription: \"M·AGRIPPA·L·F·COS·TERTIVM·FECIT\"",
-    "fonte": "claude",
-    "foto": "pantheon_1.jpg"
-  },
-  "pantheon_ottocento": {
-    "prompt": "The Pantheon in Rome around 1850, seen from the same angle across Piazza della Rotonda, with the fountain and obelisk in the foreground, the portico with granite columns and the great dome, two baroque bell towers rising above the pediment of the portico like donkey ears, cobbled piazza with 19th century Romans in period clothes, horse-drawn carts, market stalls, weathered buildings, warm soft light, historical painting style",
     "fonte": "claude",
     "foto": "pantheon_1.jpg"
   },

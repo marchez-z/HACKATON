@@ -1,0 +1,15 @@
+{
+  "monumento_id": "piazza_navona",
+  "luogo": "Piazza Navona",
+  "riconosciuto": true,
+  "epoca": "imperiale",
+  "prompt_immagine": "Roman stadium of Domitian, c. 100 AD, long elongated track of packed sandy earth, rising stone tiers of seats filled with cheering spectators in white togas and tunics, tall travertine arcades of pale cream stone with arches, athletes in the arena, warm sunlight, blue sky",
+  "cambiamenti": [
+    "Gli edifici barocchi e la chiesa di Sant'Agnese in Agone lasciano il posto alle arcate esterne in travertino dello stadio.",
+    "La pavimentazione moderna diventa una pista in terra battuta per le gare atletiche.",
+    "Le case sulle gradinate sono sostituite da gradinate in muratura per circa 30.000 spettatori.",
+    "La fontana con l'obelisco non esiste ancora: al centro c'è la pista libera.",
+    "I turisti moderni diventano spettatori e atleti dell'età imperiale."
+  ],
+  "spiegazione": "Nel periodo imperiale al posto di Piazza Navona c'era lo Stadio di Domiziano, costruito alla fine del I secolo d.C. Era destinato a gare atletiche e non a corse di carri. Aveva una pista in terra battuta, gradinate in muratura per circa 30.000 spettatori e arcate esterne in travertino. La forma allungata della piazza attuale conserva ancora il profilo della pista antica."
+}

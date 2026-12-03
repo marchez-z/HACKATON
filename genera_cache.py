@@ -15,6 +15,9 @@ Se la quota GPU gratuita di Hugging Face finisce lo script si ferma tenendo le c
 In quel caso: aspettare domani (quota giornaliera), mettere più token nel .env (HF_TOKENS=hf_a,hf_b),
 oppure avviare colab/chrono_lens_colab.ipynb
 e mettere nel .env IMAGES_SPACE=https://xxxx.gradio.live (il link stampato dal notebook).
+Con ogni coppia salva anche cache/<id>_<epoca>.json (l'analisi di Claude): la modalità esempi
+dell'app lo usa per mostrare il testo senza rete. Per le coppie già presenti:
+    python genera_cache.py --foto foto/ --solo-testi             # solo i .json, niente GPU
 Alla fine: git add cache/ && git commit && git push. I prompt usati finiscono in cache/prompt_usati.json.
 """
 
@@ -66,8 +69,15 @@ def trova_foto(cartella: Path, scegli: int | None) -> dict[str, Path]:
     return scelte
 
 
-def ottieni_prompt(foto_jpeg: bytes, mid: str, epoca: str, senza_claude: bool) -> tuple[str, str]:
-    """(prompt, fonte). Se Claude fallisce si ripiega sulle schede."""
+def salva_analisi(cache: Path, mid: str, epoca: str, analisi: dict) -> Path:
+    """Il testo che l'app mostra per l'esempio in cache, così funziona anche senza rete."""
+    percorso = cache / f"{mid}_{epoca}.json"
+    percorso.write_text(json.dumps(analisi, ensure_ascii=False, indent=2), encoding="utf-8")
+    return percorso
+
+
+def ottieni_prompt(foto_jpeg: bytes, mid: str, epoca: str, senza_claude: bool) -> tuple[str, str, dict | None]:
+    """(prompt, fonte, analisi di Claude o None). Se Claude fallisce si ripiega sulle schede."""
     if not senza_claude:
         try:
             import brain  # importato qui: senza chiave/proxy lo script funziona lo stesso
@@ -75,13 +85,14 @@ def ottieni_prompt(foto_jpeg: bytes, mid: str, epoca: str, senza_claude: bool) -
             analisi = brain.analizza(foto_jpeg, epoca)
             if analisi["monumento_id"] == "sconosciuto":
                 print("   ⚠️  Claude non riconosce il monumento, uso le schede")
-                return prompt_da_schede(mid, epoca), "schede"
+                return prompt_da_schede(mid, epoca), "schede", None
             if analisi["monumento_id"] != mid:
                 print(f"   ℹ️  Claude ha riconosciuto '{analisi['monumento_id']}', uso comunque il suo prompt")
-            return analisi["prompt_immagine"], "claude"
+                return analisi["prompt_immagine"], "claude", None  # testo di un altro monumento: non salvarlo
+            return analisi["prompt_immagine"], "claude", analisi
         except Exception as errore:
             print(f"   ⚠️  Claude non disponibile ({type(errore).__name__}: {errore}), uso le schede")
-    return prompt_da_schede(mid, epoca), "schede"
+    return prompt_da_schede(mid, epoca), "schede", None
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -93,6 +104,8 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--senza-claude", action="store_true", help="prompt dalle schede, niente Claude")
     p.add_argument("--rifai", action="store_true", help="rigenera anche le coppie già presenti")
     p.add_argument("--prova", action="store_true", help="mostra cosa farebbe, nessuna chiamata di rete")
+    p.add_argument("--solo-testi", action="store_true",
+                   help="per le coppie già in cache scrive solo <id>_<epoca>.json con Claude, niente GPU")
     p.add_argument("--cache", type=Path, default=CARTELLA / "cache", help="cartella di destinazione")
     a = p.parse_args(argv)
 
@@ -109,6 +122,8 @@ def main(argv: list[str] | None = None) -> int:
     usati = json.loads(file_prompt.read_text(encoding="utf-8")) if file_prompt.exists() else {}
     fatte = saltate = fallite = 0
     quota_finita = False
+    if a.solo_testi:
+        return solo_testi(a.cache, coppie, a.rifai)
     for mid, epoca in coppie:
         oggi, storica = a.cache / f"{mid}_{epoca}_oggi.jpg", a.cache / f"{mid}_{epoca}.jpg"
         if oggi.exists() and storica.exists() and not a.rifai:
@@ -122,7 +137,7 @@ def main(argv: list[str] | None = None) -> int:
         inizio = time.monotonic()
         try:
             foto_jpeg = images.ridimensiona(foto[mid].read_bytes())
-            prompt, fonte = ottieni_prompt(foto_jpeg, mid, epoca, a.senza_claude)
+            prompt, fonte, analisi = ottieni_prompt(foto_jpeg, mid, epoca, a.senza_claude)
             dopo = images.genera(foto_jpeg, prompt)
         except Exception as errore:
             if re.search(r"zerogpu|quota", str(errore), re.IGNORECASE):
@@ -135,6 +150,8 @@ def main(argv: list[str] | None = None) -> int:
         prima = Image.open(io.BytesIO(foto_jpeg))
         prima.save(oggi, quality=90)
         dopo.convert("RGB").resize(prima.size).save(storica, quality=90)  # come fa app.py
+        if analisi:
+            salva_analisi(a.cache, mid, epoca, analisi)
         usati[f"{mid}_{epoca}"] = {"prompt": prompt, "fonte": fonte, "foto": foto[mid].name}
         file_prompt.write_text(json.dumps(usati, ensure_ascii=False, indent=2), encoding="utf-8")
         print(f"   ✅ {time.monotonic() - inizio:.0f} s → {oggi}, {storica}")
@@ -146,6 +163,31 @@ def main(argv: list[str] | None = None) -> int:
     print(f"\nGenerate: {fatte} · saltate: {saltate} · fallite: {fallite}")
     print("Ricordati: git add cache/ && git commit && git push")
     return 1 if quota_finita else 0
+
+
+def solo_testi(cache: Path, coppie: list[tuple[str, str]], rifai: bool) -> int:
+    """Scrive <id>_<epoca>.json per le coppie già in cache, analizzando la foto _oggi salvata."""
+    import brain
+    fatti = 0
+    for mid, epoca in coppie:
+        oggi = cache / f"{mid}_{epoca}_oggi.jpg"
+        if not (oggi.exists() and (cache / f"{mid}_{epoca}.jpg").exists()):
+            continue
+        if (cache / f"{mid}_{epoca}.json").exists() and not rifai:
+            print(f"⏭️  {mid} / {epoca}: testo già in cache")
+            continue
+        try:
+            analisi = brain.analizza(oggi.read_bytes(), epoca)
+        except Exception as errore:
+            print(f"   ❌ {mid} / {epoca}: {type(errore).__name__}: {errore}")
+            continue
+        if analisi["monumento_id"] != mid:
+            print(f"   ❌ {mid} / {epoca}: Claude ha riconosciuto '{analisi['monumento_id']}', non salvo")
+            continue
+        print(f"📝 {mid} / {epoca} → {salva_analisi(cache, mid, epoca, analisi)}")
+        fatti += 1
+    print(f"\nTesti scritti: {fatti}. Ricordati: git add cache/ && git commit && git push")
+    return 0
 
 
 if __name__ == "__main__":

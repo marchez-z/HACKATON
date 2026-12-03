@@ -1,0 +1,14 @@
+{
+  "monumento_id": "pantheon",
+  "luogo": "Pantheon",
+  "riconosciuto": true,
+  "epoca": "medioevo",
+  "prompt_immagine": "Medieval Rome, 13th century, Pantheon as church Santa Maria ad Martyres, weathered grey stone portico and brick rotunda, dull lead-grey dome, frieze reading \"M·AGRIPPA·L·F·COS·TERTIVM·FECIT\", small wooden market stalls and timber houses against the columns, packed earth square, people in rough wool tunics and hooded cloaks, donkeys, soft morning light.",
+  "cambiamenti": [
+    "Il Pantheon è la chiesa di Santa Maria ad Martyres (dal 609), ed è per questo che si è conservato.",
+    "Le tegole di bronzo dorato della cupola sono state asportate dall'imperatore Costante II nel 663.",
+    "Un mercato e delle case si addossano al portico.",
+    "La fontana con l'obelisco, collocata nel 1711, non esiste ancora: la piazza è un semplice spazio aperto."
+  ],
+  "spiegazione": "Nel Medioevo il Pantheon non è più un tempio pagano ma una chiesa cristiana, consacrata nel 609 come Santa Maria ad Martyres. Questa trasformazione ne ha garantito la sopravvivenza. Nel 663 Costante II ha portato via le tegole di bronzo dorato della cupola, e intorno al portico sono sorti mercato e case. L'iscrizione di Agrippa sul fregio è ancora quella originale."
+}

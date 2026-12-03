@@ -1,0 +1,14 @@
+{
+  "monumento_id": "colosseo",
+  "luogo": "Colosseo",
+  "riconosciuto": true,
+  "epoca": "ottocento",
+  "prompt_immagine": "The Colosseum as a romantic ruin around 1850, weathered golden travertine covered with green wild plants and shrubs on the ledges, brick buttress supporting the outer ring, dusty ground, people in 19th-century frock coats, long dresses and top hats, a horse-drawn cart, warm soft sunlight",
+  "cambiamenti": [
+    "L'anello esterno non è più integro: è una rovina coperta di vegetazione spontanea, studiata dai botanici.",
+    "Compaiono gli speroni in mattoni di Raffaele Stern (1807) e di Giuseppe Valadier (anni '20 dell'Ottocento) a sostegno dell'anello.",
+    "Nell'arena si trovano le stazioni della Via Crucis.",
+    "Non ci sono più il velario e le statue nelle arcate presenti in epoca imperiale."
+  ],
+  "spiegazione": "Intorno al 1850 il Colosseo appare come una grande rovina romantica. La vegetazione spontanea cresce sulle pietre ed è oggetto di studio dei botanici. Per evitare nuovi crolli l'anello è sostenuto da due speroni in mattoni, quello di Raffaele Stern (1807) e quello di Giuseppe Valadier (anni '20 dell'Ottocento). Nell'arena sono collocate le stazioni della Via Crucis."
+}

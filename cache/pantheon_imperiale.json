@@ -1,0 +1,14 @@
+{
+  "monumento_id": "pantheon",
+  "luogo": "Pantheon",
+  "riconosciuto": true,
+  "epoca": "imperiale",
+  "prompt_immagine": "Roman Pantheon under Hadrian, 2nd century AD, gleaming gilded bronze roof tiles on the dome, white marble pediment with bronze reliefs, frieze inscription \"M·AGRIPPA·L·F·COS·TERTIVM·FECIT\", granite columns, lower travertine paved square with steps up to the portico, people in white togas and tunics, warm golden sunlight",
+  "cambiamenti": [
+    "La cupola è rivestita di tegole in bronzo dorato, poi asportate nel 663 da Costante II.",
+    "La piazza è più bassa di oggi, con una scalinata davanti al portico.",
+    "Scompaiono la fontana con l'obelisco, collocata nel 1711, e le botteghe e le bancarelle.",
+    "Il tempio è ricostruito sotto Adriano (circa 118-125 d.C.) e non è ancora una chiesa: diventerà Santa Maria ad Martyres nel 609."
+  ],
+  "spiegazione": "Nel II secolo d.C. il Pantheon appare come tempio adrianeo, con la cupola splendente di bronzo dorato. Il portico si affaccia su una piazza più bassa, raggiungibile con una scalinata. Sul fregio è già presente l'iscrizione M·AGRIPPA·L·F·COS·TERTIVM·FECIT, visibile anche oggi. La fontana con l'obelisco e gli edifici moderni intorno non esistono ancora."
+}
