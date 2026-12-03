@@ -55,9 +55,12 @@ ISTRUZIONI = """Sei una guida storica di Roma. Ricevi la foto di un monumento e 
    Se non è nessuno di questi: monumento_id="sconosciuto" e riconosciuto=false.
 2. prompt_immagine: descrizione visiva IN INGLESE del luogo in quell'epoca, dalla stessa
    angolazione della foto, per un generatore di immagini con ControlNet.
-   La geometria viene dalla foto: descrivi materiali, colori, superfici, persone e abiti d'epoca,
-   vegetazione, luce. Stile fotorealistico, massimo 60 parole.
-   Termina SEMPRE con: "no cars, no modern people, no text or inscriptions".
+   La geometria viene dalla foto: descrivi IN POSITIVO cosa c'è nella scena in quell'epoca
+   (materiali e colori delle superfici, abiti delle persone, mezzi di trasporto, pavimentazione,
+   vegetazione, luce). Massimo 60 parole. Non usare negazioni ("no ...", "without ..."):
+   il generatore non le capisce e finirebbe per disegnare proprio quegli oggetti.
+   Se nella foto c'è un'iscrizione antica autentica (es. sul fregio del Pantheon
+   "M·AGRIPPA·L·F·COS·TERTIVM·FECIT"), riportane il testo esatto tra virgolette.
 3. cambiamenti e spiegazione IN ITALIANO, basati SOLO sui fatti delle schede: non inventare date.
 
 Schede storiche:
