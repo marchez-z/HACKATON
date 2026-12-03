@@ -11,7 +11,8 @@ from pathlib import Path
 
 import streamlit as st
 from PIL import Image
-from streamlit_image_comparison import image_comparison
+import base64
+import streamlit.components.v1 as components
 
 import brain
 import images
@@ -38,6 +39,36 @@ SECONDI_ATTESI = 60  # la generazione misurata dal team richiede circa 50 s
 @st.cache_data(show_spinner=False)
 def analizza(foto_jpeg: bytes, epoca: str) -> dict:
     return brain.analizza(foto_jpeg, epoca)
+
+
+def confronto(prima: Image.Image, dopo: Image.Image, etichetta1: str, etichetta2: str) -> None:
+    """Cursore prima/dopo senza librerie esterne: niente CDN, funziona anche offline."""
+    def b64(img: Image.Image) -> str:
+        buf = io.BytesIO()
+        img.convert("RGB").save(buf, format="JPEG", quality=85)
+        return base64.b64encode(buf.getvalue()).decode()
+    w, h = prima.size
+    altezza = min(480, round(680 * h / w))
+    stile_img = "position:absolute;inset:0;width:100%;height:100%;object-fit:contain"
+    stile_et = ("position:absolute;top:8px;padding:2px 8px;border-radius:4px;background:#000a;"
+                "color:#fff;font:600 13px system-ui,sans-serif")
+    components.html(f"""
+<div id="box" style="position:relative;height:{altezza}px;overflow:hidden;touch-action:none;user-select:none">
+  <img src="data:image/jpeg;base64,{b64(dopo)}" style="{stile_img}">
+  <img id="oggi" src="data:image/jpeg;base64,{b64(prima)}" style="{stile_img};clip-path:inset(0 50% 0 0)">
+  <div id="linea" style="position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1px;background:#fff;box-shadow:0 0 6px #000a"></div>
+  <span style="{stile_et};left:8px">{etichetta1}</span>
+  <span style="{stile_et};right:8px">{etichetta2}</span>
+  <input id="cursore" type="range" min="0" max="100" value="50" aria-label="Confronta oggi e {etichetta2}"
+    style="position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize">
+</div>
+<script>
+  const c = document.getElementById("cursore");
+  c.addEventListener("input", () => {{
+    document.getElementById("oggi").style.clipPath = `inset(0 ${{100 - c.value}}% 0 0)`;
+    document.getElementById("linea").style.left = c.value + "%";
+  }});
+</script>""", height=altezza + 4)
 
 
 def coppia_in_cache(monumento_id: str, epoca: str) -> tuple[Path, Path] | None:
@@ -193,7 +224,8 @@ with spazio_immagine:
     if coppia:
         prima, dopo = Image.open(coppia[0]), Image.open(coppia[1])
         if not esempio:
-            st.caption("Esempio salvato con la stessa inquadratura.")
+            st.caption("Ricostruzione già pronta di questo monumento: l'inquadratura è quella "
+                       "dell'esempio salvato, non della tua foto.")
     else:
         try:
             dopo = genera_con_attesa(foto_jpeg, analisi["prompt_immagine"], monumento_id, epoca_id)
@@ -207,11 +239,7 @@ with spazio_immagine:
 
     if dopo is not None:
         dopo = dopo.convert("RGB").resize(prima.size)  # il cursore sovrappone immagini uguali
-        image_comparison(
-            img1=prima, img2=dopo,
-            label1="Oggi", label2=EPOCHE[epoca_id]["nome"],
-            width=360, make_responsive=True, in_memory=True,
-        )
+        confronto(prima, dopo, "Oggi", EPOCHE[epoca_id]["nome"])
         if not coppia and st.button("💾 Salva in cache per la demo"):
             CACHE.mkdir(exist_ok=True)
             prima.save(CACHE / f"{monumento_id}_{epoca_id}_oggi.jpg", quality=90)
