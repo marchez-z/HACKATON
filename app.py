@@ -174,9 +174,16 @@ with st.container(border=True):
     st.markdown("\n".join(f"- {c}" for c in analisi["cambiamenti"]))
     st.write(analisi["spiegazione"])
 
+# Scheda del monumento: testo verificato da schede.json, non generato (zero attesa, zero errori)
+if descrizione := scheda.get("descrizione"):
+    with st.container(border=True):
+        st.markdown(f"**Il monumento: {scheda['nome']}**")
+        st.write(descrizione)
+
 if fonti := scheda.get("fonti"):
     with st.expander("Fonti"):
         st.markdown("\n".join(f"- {f}" for f in fonti))
+
 st.caption("Ricostruzione plausibile generata con AI, basata su schede storiche.")
 
 with spazio_immagine:

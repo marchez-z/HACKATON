@@ -1,13 +1,26 @@
 {
   "epoche": [
-    {"id": "imperiale", "nome": "Roma imperiale", "periodo": "circa II secolo d.C."},
-    {"id": "medioevo", "nome": "Medioevo", "periodo": "circa XIII secolo"},
-    {"id": "ottocento", "nome": "Ottocento", "periodo": "circa 1850, prima dell'Unità"}
+    {
+      "id": "imperiale",
+      "nome": "Roma imperiale",
+      "periodo": "circa II secolo d.C."
+    },
+    {
+      "id": "medioevo",
+      "nome": "Medioevo",
+      "periodo": "circa XIII secolo"
+    },
+    {
+      "id": "ottocento",
+      "nome": "Ottocento",
+      "periodo": "circa 1850, prima dell'Unità"
+    }
   ],
   "monumenti": [
     {
       "id": "colosseo",
       "nome": "Colosseo",
+      "descrizione": "L'Anfiteatro Flavio è il più grande anfiteatro mai costruito dai Romani. Voluto da Vespasiano e inaugurato da Tito nell'80 d.C., ospitava combattimenti di gladiatori e cacce ad animali feroci davanti a circa 50.000 spettatori. È lungo 188 metri, alto quasi 50 ed è costruito soprattutto in travertino.",
       "imperiale": "Anfiteatro Flavio, inaugurato nell'80 d.C. sotto Tito. Anello esterno integro in travertino chiaro su quattro ordini; statue nelle arcate del secondo e terzo ordine; velario (grande tendone) sostenuto da pali sull'attico.",
       "medioevo": "Fortezza della famiglia Frangipane; il terremoto del 1349 fa crollare il lato sud dell'anello esterno; usato come cava di travertino; abitazioni e botteghe nelle arcate del piano terra.",
       "ottocento": "Rovina coperta di vegetazione spontanea, studiata dai botanici; sperone in mattoni di Raffaele Stern (1807) e sperone di Giuseppe Valadier (anni '20 dell'Ottocento) a sostegno dell'anello; stazioni della Via Crucis nell'arena.",
@@ -19,6 +32,7 @@
     {
       "id": "pantheon",
       "nome": "Pantheon",
+      "descrizione": "Tempio dedicato a tutti gli dèi, ricostruito sotto l'imperatore Adriano tra il 118 e il 125 d.C. al posto di quello di Agrippa, di cui conserva l'iscrizione sul fregio. La sua cupola, larga circa 43 metri con un'apertura centrale (l'oculo) di circa 9 metri, è ancora oggi la più grande cupola in calcestruzzo non armato del mondo. Dal 609 è una chiesa e custodisce la tomba di Raffaello.",
       "imperiale": "Tempio ricostruito sotto Adriano (circa 118-125 d.C.); tegole della cupola in bronzo dorato; piazza più bassa di oggi, con una scalinata davanti al portico; sul fregio l'iscrizione M·AGRIPPA·L·F·COS·TERTIVM·FECIT.",
       "medioevo": "Dal 609 è la chiesa di Santa Maria ad Martyres, ed è per questo che si è conservato; nel 663 l'imperatore Costante II asporta le tegole di bronzo dorato; mercato e case addossate al portico.",
       "ottocento": "Sopra il portico i due campanili seicenteschi detti 'orecchie d'asino', attribuiti al Bernini, rimossi nel 1883; nella piazza la fontana con l'obelisco (collocato nel 1711); botteghe e bancarelle intorno.",
@@ -29,6 +43,7 @@
     {
       "id": "piazza_navona",
       "nome": "Piazza Navona",
+      "descrizione": "Una delle piazze più celebri di Roma: la sua forma allungata ricalca esattamente lo Stadio di Domiziano (fine I secolo d.C.), i cui resti si trovano ancora sotto gli edifici. L'aspetto barocco si deve a papa Innocenzo X, che a metà Seicento fece realizzare la Fontana dei Quattro Fiumi del Bernini e la chiesa di Sant'Agnese in Agone, con la facciata del Borromini.",
       "imperiale": "Stadio di Domiziano (fine I secolo d.C.), per gare atletiche e non per corse di carri: pista in terra battuta, gradinate in muratura per circa 30.000 spettatori, arcate esterne in travertino.",
       "medioevo": "Case costruite sopra le gradinate dello stadio, per cui la piazza conserva la forma allungata della pista antica; spazio aperto per giochi e mercati; il nome deriva da 'in agone' (luogo delle gare).",
       "ottocento": "Piazza barocca: al centro la Fontana dei Quattro Fiumi del Bernini (1651) con l'obelisco, davanti alla chiesa di Sant'Agnese in Agone del Borromini; la Fontana del Nettuno è ancora senza statue (aggiunte nel 1878); d'estate la piazza viene allagata, il 'lago di piazza Navona', usanza durata fino al 1866.",
@@ -41,6 +56,7 @@
     {
       "id": "foro_romano",
       "nome": "Foro Romano",
+      "descrizione": "Per secoli è stato il cuore politico, religioso e commerciale della Roma antica: qui sorgevano templi, basiliche per tribunali e affari, la Curia dove si riuniva il Senato e i Rostri da cui parlavano gli oratori. Dopo la caduta dell'impero fu abbandonato e sepolto; gli scavi iniziati tra fine Settecento e Ottocento lo hanno riportato alla luce.",
       "imperiale": "Centro della vita pubblica: templi integri con tetti e frontoni (Saturno, Vesta, Castore e Polluce), basiliche Emilia e Giulia, archi di Tito e di Settimio Severo, pavimentazione in lastre di marmo, statue onorarie.",
       "medioevo": "Detto 'Campo Vaccino' perché usato come pascolo; rovine semisepolte da metri di terra e detriti; marmi smontati per il reimpiego o bruciati per fare calce; chiese e torri ricavate tra gli edifici antichi.",
       "ottocento": "Iniziano gli scavi: l'Arco di Settimio Severo viene liberato dalla terra nel 1803; gran parte del Foro è ancora interrata e si vedono soprattutto le parti alte delle colonne; viale alberato che attraversa il Campo Vaccino.",
@@ -52,6 +68,7 @@
     {
       "id": "castel_santangelo",
       "nome": "Castel Sant'Angelo",
+      "descrizione": "Nato come mausoleo dell'imperatore Adriano (completato nel 139 d.C.), nei secoli è diventato fortezza e rifugio dei papi, prigione e caserma. È collegato al Vaticano dal Passetto di Borgo e oggi è un museo nazionale. Prende il nome dalla statua dell'arcangelo Michele sulla sua sommità.",
       "imperiale": "Mausoleo di Adriano, completato nel 139 d.C.: grande tamburo cilindrico rivestito di marmo bianco, con statue; in cima forse un giardino e, secondo alcune ricostruzioni, una statua o quadriga in bronzo; davanti il ponte Elio appena costruito.",
       "medioevo": "Fortezza dei papi, con mura merlate e torri; collegato al Vaticano dal Passetto di Borgo, sistemato da papa Niccolò III nel 1277; il rivestimento di marmo è scomparso; il nome viene dalla leggenda dell'arcangelo Michele apparso nel 590.",
       "ottocento": "Prigione politica e caserma; in cima l'angelo in bronzo di Peter Anton von Verschaffelt (1753); sul ponte gli angeli progettati dal Bernini (seconda metà del Seicento); rive del Tevere ancora senza muraglioni.",
