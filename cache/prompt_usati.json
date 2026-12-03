@@ -1,11 +1,11 @@
 {
   "pantheon_imperiale": {
-    "prompt": "The Pantheon in ancient Imperial Rome, circa 2nd century AD, seen from the same front angle across the square: the great columned portico with its triangular pediment and the rotunda with the dome covered in gilded bronze tiles gleaming in the sun. The square is lower than today's, with a flight of steps leading up to the portico. No modern fountain, no obelisk, no modern buildings; Roman citizens in togas and tunics walking on the marble pavement, warm daylight, photorealistic.",
+    "prompt": "Roman Pantheon in the 2nd century AD, gilded bronze roof tiles shining on the dome, white marble pediment, frieze reading \"M·AGRIPPA·L·F·COS·TERTIVM·FECIT\", granite columns, lower paved square with steps rising to the portico, citizens in white togas and tunics, warm golden sunlight",
     "fonte": "claude",
     "foto": "pantheon_1.jpg"
   },
   "pantheon_medioevo": {
-    "prompt": "The Pantheon in Rome in the 13th century, seen from the same front-left angle across the piazza: the Corinthian columned portico and the great dome now serving as the church of Santa Maria ad Martyres, the gilded bronze roof tiles gone and the dome bare and weathered, small medieval houses and market stalls crowded against the portico and the rotunda walls, uneven dirt and cobbled ground with no fountain or obelisk, townspeople in medieval clothing, hazy morning light, photorealistic",
+    "prompt": "Medieval Rome, 13th century, the Pantheon as the church of Santa Maria ad Martyres, weathered pale stone portico with granite columns, bare grey dome, small timber market stalls and low brick houses against the walls, dusty earth ground, townspeople in rough wool tunics and hooded cloaks, a cart with an ox, soft hazy morning light. Frieze inscription: \"M·AGRIPPA·L·F·COS·TERTIVM·FECIT\"",
     "fonte": "claude",
     "foto": "pantheon_1.jpg"
   },
@@ -18,5 +18,20 @@
     "prompt": "The Stadium of Domitian in ancient Rome, 2nd century AD, seen from the same angle as the modern photo: a long open elongated arena with a dirt running track in the center, tiers of stone seating (gradinate) rising along the sides with arched travertine arcades, spectators in togas, athletes preparing for footrace competitions, no baroque church, no obelisk, no fountains, warm Mediterranean light, cloudy sky, realistic historical reconstruction",
     "fonte": "claude",
     "foto": "piazza_navona_1.jpg"
+  },
+  "colosseo_ottocento": {
+    "prompt": "The Colosseum around 1850 seen from the same angle, weathered golden travertine walls covered with wild green vegetation, shrubs and grass on ledges and arches, massive brick buttress wall at the outer edge, dusty ground, people in 19th-century clothes, soft warm sunset light, blue sky with clouds",
+    "fonte": "claude",
+    "foto": "colosseo_1.jpg"
+  },
+  "foro_romano_medioevo": {
+    "prompt": "Campo Vaccino in the 13th century, a grassy pasture with cows and shepherds in wool tunics and hooded cloaks, ancient columns and arches half buried in earth, weathered brown travertine ruins, wooden carts on dirt paths, medieval stone houses and church, soft golden daylight, green weeds and trees.",
+    "fonte": "claude",
+    "foto": "foro_romano_1.jpg"
+  },
+  "castel_santangelo_medioevo": {
+    "prompt": "Castel Sant'Angelo as a 13th century papal fortress seen from the Tiber bank, weathered brown stone walls with crenellated battlements, papal banners on the towers, medieval guards in chainmail and tunics, pilgrims in long wool cloaks, wooden carts, muddy riverbank, soft cloudy daylight",
+    "fonte": "claude",
+    "foto": "castel_santangelo_1.jpg"
   }
 }
