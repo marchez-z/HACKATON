@@ -11,3 +11,6 @@ font = "serif"
 [client]
 toolbarMode = "minimal"
 showErrorDetails = "none"  # sul telefono mai un traceback; l'errore completo resta nel terminale
+
+[browser]
+gatherUsageStats = false

@@ -72,10 +72,16 @@ def messaggio_errore(errore: Exception) -> str:
 
 
 def genera_con_attesa(foto_jpeg: bytes, prompt: str, monumento_id: str, epoca: str) -> Image.Image:
-    """Genera l'immagine in un thread e intanto anima l'attesa (idea 3). Solleva se B fallisce."""
+    """Genera l'immagine in un thread e intanto anima l'attesa (idea 3). Solleva se B fallisce.
+
+    Anche il fallimento resta in memoria per la sessione: un tocco qualsiasi non rifà
+    l'attesa (fino a 2 minuti); si riprova solo col pulsante "Riprova".
+    """
     memo = st.session_state.setdefault("immagini", {})  # cache per sessione: niente doppie attese
     chiave = (hash(foto_jpeg), prompt)
     if chiave in memo:
+        if isinstance(memo[chiave], Exception):
+            raise memo[chiave]
         return memo[chiave]
 
     nome = SCHEDE[monumento_id]["nome"]
@@ -101,7 +107,11 @@ def genera_con_attesa(foto_jpeg: bytes, prompt: str, monumento_id: str, epoca: s
             time.sleep(0.5)
     barra.empty()
     riquadro.empty()
-    memo[chiave] = futuro.result()
+    try:
+        memo[chiave] = futuro.result()
+    except Exception as errore:
+        memo[chiave] = errore
+        raise
     return memo[chiave]
 
 
@@ -143,7 +153,8 @@ else:
     analisi = None
 
 if analisi is None:
-    with st.spinner("🔍 Riconosco il luogo..."):
+    # Claude risponde in circa 15-40 s: il contatore mostra che l'app sta lavorando
+    with st.spinner("🔍 Riconosco il luogo e preparo il racconto (di solito 15-40 s)...", show_time=True):
         try:
             analisi = analizza(foto_jpeg, epoca_id)
         except Exception as errore:
@@ -196,8 +207,13 @@ with spazio_immagine:
     else:
         try:
             dopo = genera_con_attesa(foto_jpeg, analisi["prompt_immagine"], monumento_id, epoca_id)
-        except Exception:
-            st.info("L'immagine storica non è disponibile adesso. Qui sotto trovi cosa è cambiato.")
+        except Exception as errore:
+            print(f"Generazione immagine fallita: {errore}")  # dettagli solo nel terminale
+            st.info("L'immagine storica non è disponibile adesso (servizio gratuito occupato o quota "
+                    "giornaliera finita). Qui sotto trovi cosa è cambiato.")
+            if st.button("🔄 Riprova l'immagine"):
+                st.session_state["immagini"].pop((hash(foto_jpeg), analisi["prompt_immagine"]), None)
+                st.rerun()
 
     if dopo is not None:
         dopo = dopo.convert("RGB").resize(prima.size)  # il cursore sovrappone immagini uguali
