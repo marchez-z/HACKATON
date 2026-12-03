@@ -4,7 +4,7 @@ import io
 
 from PIL import Image, ImageOps
 
-LATO_MASSIMO = 1024  # px: foto più piccole = invio più veloce e meno costoso
+LATO_MASSIMO = 1024  # px: foto più piccole = invio più veloce
 
 
 def ridimensiona(foto: bytes, lato_massimo: int = LATO_MASSIMO) -> bytes:
@@ -19,7 +19,10 @@ def ridimensiona(foto: bytes, lato_massimo: int = LATO_MASSIMO) -> bytes:
 def genera(foto_jpeg: bytes, prompt: str) -> Image.Image:
     """ControlNet (depth/canny) condizionato sulla foto + prompt_immagine di brain.analizza.
 
-    Ordine dei servizi (docs/PIANO.md §3): fal.ai o Replicate -> diffusers su GPU locale
-    -> gradio_client su Hugging Face. Minuto 20 senza immagine: passa al successivo.
+    Solo servizi gratuiti, con gradio_client:
+      - uno Space ControlNet su Hugging Face:  Client("utente/nome-space", hf_token=...)
+      - oppure un notebook Colab che espone un'app Gradio:  Client("https://xxxx.gradio.live")
+    Minuto 20 senza immagine: passa all'altra opzione.
+    Deve restituire un'immagine PIL; app.py la allinea alle dimensioni della foto.
     """
-    raise NotImplementedError("TODO (B): collegare fal-client o replicate")
+    raise NotImplementedError("TODO (B): collegare gradio_client (HF Spaces o Colab)")

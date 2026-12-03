@@ -6,6 +6,9 @@ Il piano completo (MVP, ruoli, timeline, pitch) è in [`docs/PIANO.md`](docs/PIA
 
 ## Avvio rapido
 
+Serve Python 3.11 o superiore.
+
+**Mac / Linux**
 ```bash
 python3 -m venv .venv && source .venv/bin/activate   # fish: source .venv/bin/activate.fish
 pip install -r requirements.txt
@@ -13,7 +16,16 @@ cp .env.example .env        # poi inserisci le chiavi in .env
 streamlit run app.py
 ```
 
-Serve Python 3.11 o superiore. Per usare la fotocamera dal telefono serve HTTPS:
+**Windows (PowerShell)**
+```powershell
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+copy .env.example .env      # poi inserisci le chiavi in .env
+streamlit run app.py
+```
+
+Dal telefono: il pulsante "Scatta o carica una foto" apre la fotocamera nativa e funziona anche in HTTP. Per la fotocamera del browser serve HTTPS:
 
 ```bash
 cloudflared tunnel --url http://localhost:8501
@@ -24,7 +36,7 @@ cloudflared tunnel --url http://localhost:8501
 | File | Ruolo | Cosa fa |
 |---|---|---|
 | `brain.py` | **A** - Cervello | `analizza(foto, epoca) -> dict`: Claude riconosce il luogo e restituisce il contratto JSON |
-| `images.py` | **B** - Immagini | `genera(foto, prompt) -> immagine`: ControlNet via fal.ai o Replicate; `ridimensiona()` con Pillow |
+| `images.py` | **B** - Immagini | `genera(foto, prompt) -> immagine`: ControlNet gratis via `gradio_client` (Hugging Face Spaces o Colab); `ridimensiona()` con Pillow |
 | `app.py` | **C** - App | Streamlit: fotocamera, epoca, slider prima/dopo, spiegazione. Solo C lo modifica |
 | `schede.json`, `cache/` | **D** - Contenuti | 5 monumenti x 3 epoche e i risultati migliori salvati per la demo |
 
@@ -36,6 +48,7 @@ Restituito da `brain.analizza()`; tutti lavorano contro questo formato:
 
 ```json
 {
+  "monumento_id": "pantheon",
   "luogo": "Pantheon",
   "riconosciuto": true,
   "epoca": "medioevo",
@@ -47,7 +60,14 @@ Restituito da `brain.analizza()`; tutti lavorano contro questo formato:
 
 ## Cache delle immagini
 
-Le immagini pronte vanno in `cache/<id_monumento>_<id_epoca>.jpg` (es. `cache/pantheon_medioevo.jpg`, gli id sono in `schede.json`). L'app le usa al posto di generarle, così la demo funziona anche se il servizio di immagini è lento o non risponde.
+`monumento_id` è sempre uno degli id di `schede.json` (oppure `"sconosciuto"`): usate quello, non `luogo`, per cercare file e schede.
+
+Per la cache si salva una **coppia** con la stessa inquadratura (gli id sono in `schede.json`):
+
+- `cache/<id_monumento>_<id_epoca>_oggi.jpg` – la foto di oggi
+- `cache/<id_monumento>_<id_epoca>.jpg` – la ricostruzione storica
+
+Esempio: `cache/pantheon_medioevo_oggi.jpg` + `cache/pantheon_medioevo.jpg`. Se la coppia esiste, l'app mostra quella al posto di generare, così la demo funziona anche se il servizio di immagini è lento o non risponde. Dopo una buona generazione, il pulsante "Salva in cache per la demo" crea la coppia: poi fate commit di `cache/`.
 
 ## Chiavi
 

@@ -4,7 +4,4 @@ anthropic
 pydantic
 pillow
 python-dotenv
-
-# Immagini (B): decommentare quello scelto al minuto 15
-# fal-client
-# replicate
+gradio_client   # Immagini (B): Hugging Face Spaces o Colab, gratis
