@@ -20,11 +20,11 @@ TIMEOUT = float(os.getenv("IMAGES_TIMEOUT", "120"))  # secondi per ogni Space, c
 HF_TOKEN = os.getenv("HF_TOKEN") or None
 
 # FLUX ignora quasi sempre i "no ...": lo stile descrive in positivo ciò che deve esserci,
-# per evitare anacronismi (auto, persone moderne, scritte inventate). Vale per ogni epoca.
+# per evitare anacronismi (auto, persone moderne). Resta generico apposta: pavimentazione,
+# mezzi di trasporto e iscrizioni autentiche (tra virgolette) li descrive brain.py per ogni epoca.
 STILE = (
     "photorealistic historical reconstruction, period-accurate architecture, "
-    "only pedestrians in period clothing and horse-drawn carts, "
-    "stone and dirt ground, plain unlettered stone surfaces, natural daylight"
+    "only people in period clothing, natural daylight"
 )
 # Test sul Pantheon con token HF: 24 passi = 25 s, 16 passi = 14 s, qualità quasi uguale
 PASSI = int(os.getenv("IMAGES_STEPS", "16"))

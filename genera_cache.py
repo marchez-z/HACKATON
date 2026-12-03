@@ -34,21 +34,6 @@ SCHEDE = json.loads((CARTELLA / "schede.json").read_text(encoding="utf-8"))
 MONUMENTI = {m["id"]: m for m in SCHEDE["monumenti"]}
 EPOCHE = {e["id"]: e for e in SCHEDE["epoche"]}
 PRIMI = ["pantheon", "piazza_navona"]  # aprono la demo: si generano per primi
-MAX_KB_CLAUDE = 45  # il proxy dell'hackathon rifiuta richieste sopra ~64 KB
-
-
-def comprimi_per_claude(foto_jpeg: bytes, max_kb: int = MAX_KB_CLAUDE) -> bytes:
-    """Riduce lato lungo e qualità finché il JPEG sta sotto max_kb."""
-    img = Image.open(io.BytesIO(foto_jpeg)).convert("RGB")
-    lato, qualita = 1024, 80
-    while True:
-        copia = img.copy()
-        copia.thumbnail((lato, lato))
-        out = io.BytesIO()
-        copia.save(out, format="JPEG", quality=qualita)
-        if out.tell() <= max_kb * 1024 or lato <= 256:
-            return out.getvalue()
-        qualita, lato = (qualita - 10, lato) if qualita > 50 else (80, int(lato * 0.8))
 
 
 def prompt_da_schede(monumento_id: str, epoca: str) -> str:
@@ -85,7 +70,11 @@ def ottieni_prompt(foto_jpeg: bytes, mid: str, epoca: str, senza_claude: bool) -
     if not senza_claude:
         try:
             import brain  # importato qui: senza chiave/proxy lo script funziona lo stesso
-            analisi = brain.analizza(comprimi_per_claude(foto_jpeg), epoca)
+            # brain.analizza comprime già la foto per il proxy dell'hackathon (limite ~64 KB)
+            analisi = brain.analizza(foto_jpeg, epoca)
+            if analisi["monumento_id"] == "sconosciuto":
+                print("   ⚠️  Claude non riconosce il monumento, uso le schede")
+                return prompt_da_schede(mid, epoca), "schede"
             if analisi["monumento_id"] != mid:
                 print(f"   ℹ️  Claude ha riconosciuto '{analisi['monumento_id']}', uso comunque il suo prompt")
             return analisi["prompt_immagine"], "claude"
