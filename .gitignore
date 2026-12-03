@@ -1,0 +1,29 @@
+# --- Chiavi e segreti: MAI sul repository ---
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Ambienti virtuali ---
+.venv/
+venv/
+env/
+
+# --- Immagini temporanee (la cache/ con le immagini pronte invece va condivisa) ---
+tmp/
+cache/tmp/
+
+# --- Editor e sistema operativo ---
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

@@ -1,0 +1,10 @@
+streamlit
+streamlit-image-comparison
+anthropic
+pydantic
+pillow
+python-dotenv
+
+# Immagini (B): decommentare quello scelto al minuto 15
+# fal-client
+# replicate

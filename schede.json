@@ -1,0 +1,50 @@
+{
+  "_nota": "Fatti scritti a memoria: D deve verificare date e dettagli prima di metterli sulle slide.",
+  "epoche": [
+    {"id": "imperiale", "nome": "Roma imperiale", "periodo": "circa II secolo d.C."},
+    {"id": "medioevo", "nome": "Medioevo", "periodo": "circa XIII secolo"},
+    {"id": "ottocento", "nome": "Ottocento", "periodo": "circa 1850, prima dell'Unità"}
+  ],
+  "monumenti": [
+    {
+      "id": "colosseo",
+      "nome": "Colosseo",
+      "imperiale": "Intatto, statue negli archi, velario, travertino integro.",
+      "medioevo": "Fortezza dei Frangipane; crollo del lato sud col terremoto del 1349; usato come cava.",
+      "ottocento": "Vegetazione selvaggia; speroni di Stern (1807) e Valadier (anni '20).",
+      "fonti": []
+    },
+    {
+      "id": "pantheon",
+      "nome": "Pantheon",
+      "imperiale": "Tegole in bronzo dorato; piazza più bassa con scalinata davanti al portico.",
+      "medioevo": "Chiesa di S. Maria ad Martyres; tegole in bronzo rimosse nel 663; mercato e case addossate.",
+      "ottocento": "Ancora i due campanili seicenteschi ('orecchie d'asino', attribuiti a Bernini), rimossi nel 1883.",
+      "fonti": []
+    },
+    {
+      "id": "piazza_navona",
+      "nome": "Piazza Navona",
+      "imperiale": "Stadio di Domiziano: gradinate e pista per gare atletiche.",
+      "medioevo": "Case costruite sopra le gradinate; la piazza segue la forma dello stadio.",
+      "ottocento": "Barocca, fontane del Bernini; 'lago' d'agosto (piazza allagata, fino al 1866).",
+      "fonti": []
+    },
+    {
+      "id": "foro_romano",
+      "nome": "Foro Romano",
+      "imperiale": "Templi, basiliche, archi integri, pavimento in marmo.",
+      "medioevo": "'Campo Vaccino': pascolo per le mucche, rovine semisepolte.",
+      "ottocento": "Prime campagne di scavo, colonne che emergono dal terreno.",
+      "fonti": []
+    },
+    {
+      "id": "castel_santangelo",
+      "nome": "Castel Sant'Angelo",
+      "imperiale": "Mausoleo di Adriano: rivestimento in marmo, giardino in cima, quadriga in bronzo.",
+      "medioevo": "Fortezza papale, Passetto di Borgo (1277).",
+      "ottocento": "Prigione e caserma, angelo in bronzo in cima.",
+      "fonti": []
+    }
+  ]
+}
