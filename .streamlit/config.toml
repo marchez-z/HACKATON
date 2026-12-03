@@ -1,0 +1,13 @@
+# C – Tema "Roma": rosso pompeiano, avorio, serif. Menu e dettagli degli errori nascosti per la demo.
+
+[theme]
+base = "light"
+primaryColor = "#A8442B"
+backgroundColor = "#FAF6EE"
+secondaryBackgroundColor = "#F0E6D6"
+textColor = "#1E1611"  # più scuro: le st.caption (60% di opacità) restano sopra 4.5:1 sull'avorio
+font = "serif"
+
+[client]
+toolbarMode = "minimal"
+showErrorDetails = "none"  # sul telefono mai un traceback; l'errore completo resta nel terminale
