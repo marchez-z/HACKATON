@@ -1,5 +1,4 @@
 {
-  "_nota": "Fatti scritti a memoria: D deve verificare date e dettagli prima di metterli sulle slide.",
   "epoche": [
     {"id": "imperiale", "nome": "Roma imperiale", "periodo": "circa II secolo d.C."},
     {"id": "medioevo", "nome": "Medioevo", "periodo": "circa XIII secolo"},
@@ -9,42 +8,57 @@
     {
       "id": "colosseo",
       "nome": "Colosseo",
-      "imperiale": "Intatto, statue negli archi, velario, travertino integro.",
-      "medioevo": "Fortezza dei Frangipane; crollo del lato sud col terremoto del 1349; usato come cava.",
-      "ottocento": "Vegetazione selvaggia; speroni di Stern (1807) e Valadier (anni '20).",
-      "fonti": []
+      "imperiale": "Anfiteatro Flavio, inaugurato nell'80 d.C. sotto Tito. Anello esterno integro in travertino chiaro su quattro ordini; statue nelle arcate del secondo e terzo ordine; velario (grande tendone) sostenuto da pali sull'attico.",
+      "medioevo": "Fortezza della famiglia Frangipane; il terremoto del 1349 fa crollare il lato sud dell'anello esterno; usato come cava di travertino; abitazioni e botteghe nelle arcate del piano terra.",
+      "ottocento": "Rovina coperta di vegetazione spontanea, studiata dai botanici; sperone in mattoni di Raffaele Stern (1807) e sperone di Giuseppe Valadier (anni '20 dell'Ottocento) a sostegno dell'anello; stazioni della Via Crucis nell'arena.",
+      "fonti": [
+        "https://it.wikipedia.org/wiki/Colosseo",
+        "https://colosseo.it/"
+      ]
     },
     {
       "id": "pantheon",
       "nome": "Pantheon",
-      "imperiale": "Tegole in bronzo dorato; piazza più bassa con scalinata davanti al portico.",
-      "medioevo": "Chiesa di S. Maria ad Martyres; tegole in bronzo rimosse nel 663; mercato e case addossate.",
-      "ottocento": "Ancora i due campanili seicenteschi ('orecchie d'asino', attribuiti a Bernini), rimossi nel 1883.",
-      "fonti": []
+      "imperiale": "Tempio ricostruito sotto Adriano (circa 118-125 d.C.); tegole della cupola in bronzo dorato; piazza più bassa di oggi, con una scalinata davanti al portico; sul fregio l'iscrizione M·AGRIPPA·L·F·COS·TERTIVM·FECIT.",
+      "medioevo": "Dal 609 è la chiesa di Santa Maria ad Martyres, ed è per questo che si è conservato; nel 663 l'imperatore Costante II asporta le tegole di bronzo dorato; mercato e case addossate al portico.",
+      "ottocento": "Sopra il portico i due campanili seicenteschi detti 'orecchie d'asino', attribuiti al Bernini, rimossi nel 1883; nella piazza la fontana con l'obelisco (collocato nel 1711); botteghe e bancarelle intorno.",
+      "fonti": [
+        "https://it.wikipedia.org/wiki/Pantheon_(Roma)"
+      ]
     },
     {
       "id": "piazza_navona",
       "nome": "Piazza Navona",
-      "imperiale": "Stadio di Domiziano: gradinate e pista per gare atletiche.",
-      "medioevo": "Case costruite sopra le gradinate; la piazza segue la forma dello stadio.",
-      "ottocento": "Barocca, fontane del Bernini; 'lago' d'agosto (piazza allagata, fino al 1866).",
-      "fonti": []
+      "imperiale": "Stadio di Domiziano (fine I secolo d.C.), per gare atletiche e non per corse di carri: pista in terra battuta, gradinate in muratura per circa 30.000 spettatori, arcate esterne in travertino.",
+      "medioevo": "Case costruite sopra le gradinate dello stadio, per cui la piazza conserva la forma allungata della pista antica; spazio aperto per giochi e mercati; il nome deriva da 'in agone' (luogo delle gare).",
+      "ottocento": "Piazza barocca: al centro la Fontana dei Quattro Fiumi del Bernini (1651) con l'obelisco, davanti alla chiesa di Sant'Agnese in Agone del Borromini; la Fontana del Nettuno è ancora senza statue (aggiunte nel 1878); d'estate la piazza viene allagata, il 'lago di piazza Navona', usanza durata fino al 1866.",
+      "fonti": [
+        "https://it.wikipedia.org/wiki/Piazza_Navona",
+        "https://it.wikipedia.org/wiki/Stadio_di_Domiziano",
+        "https://it.wikipedia.org/wiki/Fontana_dei_Quattro_Fiumi"
+      ]
     },
     {
       "id": "foro_romano",
       "nome": "Foro Romano",
-      "imperiale": "Templi, basiliche, archi integri, pavimento in marmo.",
-      "medioevo": "'Campo Vaccino': pascolo per le mucche, rovine semisepolte.",
-      "ottocento": "Prime campagne di scavo, colonne che emergono dal terreno.",
-      "fonti": []
+      "imperiale": "Centro della vita pubblica: templi integri con tetti e frontoni (Saturno, Vesta, Castore e Polluce), basiliche Emilia e Giulia, archi di Tito e di Settimio Severo, pavimentazione in lastre di marmo, statue onorarie.",
+      "medioevo": "Detto 'Campo Vaccino' perché usato come pascolo; rovine semisepolte da metri di terra e detriti; marmi smontati per il reimpiego o bruciati per fare calce; chiese e torri ricavate tra gli edifici antichi.",
+      "ottocento": "Iniziano gli scavi: l'Arco di Settimio Severo viene liberato dalla terra nel 1803; gran parte del Foro è ancora interrata e si vedono soprattutto le parti alte delle colonne; viale alberato che attraversa il Campo Vaccino.",
+      "fonti": [
+        "https://it.wikipedia.org/wiki/Foro_Romano",
+        "https://colosseo.it/"
+      ]
     },
     {
       "id": "castel_santangelo",
       "nome": "Castel Sant'Angelo",
-      "imperiale": "Mausoleo di Adriano: rivestimento in marmo, giardino in cima, quadriga in bronzo.",
-      "medioevo": "Fortezza papale, Passetto di Borgo (1277).",
-      "ottocento": "Prigione e caserma, angelo in bronzo in cima.",
-      "fonti": []
+      "imperiale": "Mausoleo di Adriano, completato nel 139 d.C.: grande tamburo cilindrico rivestito di marmo bianco, con statue; in cima forse un giardino e, secondo alcune ricostruzioni, una statua o quadriga in bronzo; davanti il ponte Elio appena costruito.",
+      "medioevo": "Fortezza dei papi, con mura merlate e torri; collegato al Vaticano dal Passetto di Borgo, sistemato da papa Niccolò III nel 1277; il rivestimento di marmo è scomparso; il nome viene dalla leggenda dell'arcangelo Michele apparso nel 590.",
+      "ottocento": "Prigione politica e caserma; in cima l'angelo in bronzo di Peter Anton von Verschaffelt (1753); sul ponte gli angeli progettati dal Bernini (seconda metà del Seicento); rive del Tevere ancora senza muraglioni.",
+      "fonti": [
+        "https://it.wikipedia.org/wiki/Castel_Sant%27Angelo",
+        "https://it.wikipedia.org/wiki/Passetto_di_Borgo"
+      ]
     }
   ]
 }
